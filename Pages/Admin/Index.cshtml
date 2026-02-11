@@ -1,0 +1,18 @@
+@page
+@model WebRecrytingSystemForColledge.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Администрирование";
+}
+<h2 class="mb-3">Панель администратора</h2>
+<div class="row g-3">
+    <div class="col-md-4"><div class="card card-body"><h5>Пользователи</h5><p class="mb-0">Всего: @Model.TotalUsers</p></div></div>
+    <div class="col-md-4"><div class="card card-body"><h5>Компании</h5><p class="mb-0">Всего: @Model.TotalCompanies</p></div></div>
+    <div class="col-md-4"><div class="card card-body"><h5>На модерации</h5><p class="mb-0">Резюме/Вакансии: @Model.PendingModeration</p></div></div>
+</div>
+<table class="table mt-4">
+    <thead><tr><th>Тип</th><th>Название</th><th>Статус</th><th>Действие</th></tr></thead>
+    <tbody>
+        <tr><td>Вакансия</td><td>Junior C# Developer</td><td>Ожидает</td><td><button class="btn btn-sm btn-success">Одобрить</button></td></tr>
+        <tr><td>Резюме</td><td>Иванов Иван</td><td>Ожидает</td><td><button class="btn btn-sm btn-danger">Отклонить</button></td></tr>
+    </tbody>
+</table>

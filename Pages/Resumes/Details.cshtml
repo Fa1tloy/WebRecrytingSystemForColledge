@@ -1,0 +1,25 @@
+@page "{id:int}"
+@model WebRecrytingSystemForColledge.Pages.Resumes.DetailsModel
+@{
+    ViewData["Title"] = "Резюме";
+}
+@if (Model.Resume is null)
+{
+    <div class="alert alert-warning">Резюме не найдено</div>
+}
+else
+{
+    <article class="card shadow-sm">
+        <div class="card-body">
+            <h2>@Model.Resume.FullName</h2>
+            <p class="mb-1"><strong>Специальность:</strong> @Model.Resume.Specialty</p>
+            <p class="mb-1"><strong>Город:</strong> @Model.Resume.City</p>
+            <p class="mb-1"><strong>Телефон:</strong> @Model.Resume.Phone</p>
+            <p class="mb-1"><strong>Дата рождения:</strong> @Model.Resume.BirthDate</p>
+            <p class="mb-1"><strong>Группа:</strong> @Model.Resume.Group, выпуск @Model.Resume.GraduationYear</p>
+            <p class="mb-1"><strong>Навыки:</strong> @Model.Resume.Skills (@Model.Resume.SkillLevel)</p>
+            <p class="mb-1"><strong>Практика:</strong> @Model.Resume.PracticeInfo</p>
+            <p class="mb-0"><strong>Ожидания:</strong> @Model.Resume.SalaryExpectation ₽</p>
+        </div>
+    </article>
+}

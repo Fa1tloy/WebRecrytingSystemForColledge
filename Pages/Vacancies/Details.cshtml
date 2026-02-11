@@ -1,0 +1,23 @@
+@page "{id:int}"
+@model WebRecrytingSystemForColledge.Pages.Vacancies.DetailsModel
+@{
+    ViewData["Title"] = "Вакансия";
+}
+@if (Model.Vacancy is null)
+{
+    <div class="alert alert-warning">Вакансия не найдена</div>
+}
+else
+{
+    <article class="card shadow-sm">
+        <div class="card-body">
+            <h2>@Model.Vacancy.Title</h2>
+            <div class="text-muted mb-2">@Model.Vacancy.Company • @Model.Vacancy.Region</div>
+            <p class="fw-semibold">Зарплата: @Model.Vacancy.SalaryFrom - @Model.Vacancy.SalaryTo ₽ / @Model.Vacancy.SalaryPeriod</p>
+            <p>@Model.Vacancy.FullDescription</p>
+            <p><strong>Контакты:</strong> @Model.Vacancy.Contacts</p>
+            <p><strong>Сайт компании:</strong> <a href="@Model.Vacancy.CompanySite">@Model.Vacancy.CompanySite</a></p>
+            <button class="btn btn-primary">Откликнуться</button>
+        </div>
+    </article>
+}
