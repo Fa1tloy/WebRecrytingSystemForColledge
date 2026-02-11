@@ -1,0 +1,30 @@
+@page
+@model WebRecrytingSystemForColledge.Pages.Interactions.FavoritesModel
+@{
+    ViewData["Title"] = "Избранное";
+}
+<h2 class="mb-3">Избранное</h2>
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">Избранные вакансии</div>
+            <ul class="list-group list-group-flush">
+                @foreach (var v in Model.Vacancies)
+                {
+                    <li class="list-group-item"><a asp-page="/Vacancies/Details" asp-route-id="@v.Id">@v.Title — @v.Company</a></li>
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">Избранные резюме</div>
+            <ul class="list-group list-group-flush">
+                @foreach (var r in Model.Resumes)
+                {
+                    <li class="list-group-item"><a asp-page="/Resumes/Details" asp-route-id="@r.Id">@r.FullName — @r.Specialty</a></li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>

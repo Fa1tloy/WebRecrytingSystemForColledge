@@ -1,10 +1,31 @@
-﻿@page
-@model IndexModel
+@page
+@model WebRecrytingSystemForColledge.Pages.IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Главная";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero p-4 p-md-5 mb-4 rounded-3 bg-light border">
+    <div class="row align-items-center g-4">
+        <div class="col-md-8">
+            <h1 class="display-6 fw-bold">Платформа трудоустройства студентов и выпускников колледжа</h1>
+            <p class="lead mb-4">Публикация вакансий, поиск резюме, отклики, чаты и уведомления в одном месте.</p>
+            <div class="d-flex gap-2 flex-wrap">
+                <a class="btn btn-primary" asp-page="/Account/Login">Войти</a>
+                <a class="btn btn-outline-primary" asp-page="/Account/Register">Регистрация</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Что уже доступно</h5>
+                    <ul class="mb-0">
+                        <li>Поиск вакансий и резюме с фильтрами</li>
+                        <li>Личный кабинет по ролям</li>
+                        <li>Избранное, чаты, уведомления</li>
+                        <li>Администрирование и модерация</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

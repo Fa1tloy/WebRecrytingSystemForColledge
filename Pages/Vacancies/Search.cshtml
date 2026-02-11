@@ -1,0 +1,63 @@
+@page
+@model WebRecrytingSystemForColledge.Pages.Vacancies.SearchModel
+@{
+    ViewData["Title"] = "Поиск вакансий";
+}
+<div class="mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="btn-group" role="group" aria-label="Поиск">
+        <a class="btn btn-primary active" asp-page="/Vacancies/Search">Вакансии</a>
+        <a class="btn btn-outline-primary" asp-page="/Resumes/Search">Резюме</a>
+    </div>
+</div>
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-10">
+        <input asp-for="Query" class="form-control" placeholder="Должность или компания" />
+    </div>
+    <div class="col-md-2 d-grid">
+        <button class="btn btn-success" type="submit">Найти</button>
+    </div>
+
+    <div class="col-lg-3">
+        <div class="card card-body filters sticky-top" style="top:1rem">
+            <h5>Фильтры</h5>
+            <input asp-for="Region" class="form-control mb-2" placeholder="Регион" />
+            <input asp-for="Schedule" class="form-control mb-2" placeholder="График" />
+            <input asp-for="HoursPerDay" class="form-control mb-2" placeholder="Часы в день" />
+            <select asp-for="WorkFormat" class="form-select mb-2">
+                <option value="">Формат работы</option>
+                <option>На месте работодателя</option><option>Удалённая</option><option>Разъездная</option><option>Гибрид</option>
+            </select>
+            <div class="row g-2 mb-2">
+                <div class="col"><input asp-for="SalaryFrom" class="form-control" placeholder="Доход от" /></div>
+                <div class="col"><input asp-for="SalaryTo" class="form-control" placeholder="Доход до" /></div>
+            </div>
+            <select asp-for="SalaryPeriod" class="form-select mb-2"><option value="">Период дохода</option><option>Месяц</option><option>Час</option><option>Смена</option><option>Услуга</option><option>Вахта</option></select>
+            <input asp-for="PaymentFrequency" class="form-control mb-2" placeholder="Частота выплат" />
+            <input asp-for="Company" class="form-control mb-2" placeholder="Название компании" />
+            <input asp-for="Specialty" class="form-control" placeholder="Специальность" />
+        </div>
+    </div>
+
+    <div class="col-lg-9">
+        <div class="vstack gap-3">
+            @foreach (var vacancy in Model.Results)
+            {
+                <div class="card vacancy-card shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex gap-3">
+                            <img src="@vacancy.LogoUrl" width="64" height="64" alt="logo" class="rounded border" />
+                            <div class="flex-grow-1">
+                                <h5 class="mb-1"><a asp-page="/Vacancies/Details" asp-route-id="@vacancy.Id">@vacancy.Title</a></h5>
+                                <div class="text-muted mb-2">@vacancy.Company • @vacancy.Region</div>
+                                <div class="fw-semibold">@vacancy.SalaryFrom - @vacancy.SalaryTo ₽ / @vacancy.SalaryPeriod</div>
+                                <p class="mb-2">@vacancy.ShortDescription</p>
+                                <a class="btn btn-outline-primary btn-sm" asp-page="/Vacancies/Details" asp-route-id="@vacancy.Id">Открыть</a>
+                                <button class="btn btn-primary btn-sm" type="button">Откликнуться</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</form>
