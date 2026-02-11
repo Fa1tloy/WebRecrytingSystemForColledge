@@ -1,0 +1,18 @@
+@page
+@model WebRecrytingSystemForColledge.Pages.Interactions.NotificationsModel
+@{
+    ViewData["Title"] = "Уведомления";
+}
+<h2 class="mb-3">Уведомления</h2>
+<div class="list-group">
+    @foreach (var n in Model.Notifications)
+    {
+        <div class="list-group-item @(n.IsRead ? "" : "list-group-item-warning")">
+            <div class="d-flex justify-content-between">
+                <strong>@n.EventType</strong>
+                <small>@n.CreatedAt.ToLocalTime()</small>
+            </div>
+            <div>@n.Message</div>
+        </div>
+    }
+</div>

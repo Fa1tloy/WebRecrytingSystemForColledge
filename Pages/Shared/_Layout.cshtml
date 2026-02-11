@@ -1,51 +1,81 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+@using WebRecrytingSystemForColledge.Models
+@using WebRecrytingSystemForColledge.Services
+@inject IUserContextService UserContext
+<!DOCTYPE html>
+<html lang="ru">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - WebRecrytingSystemForColledge</title>
+    <title>@ViewData["Title"] - Карьера Колледжа</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/WebRecrytingSystemForColledge.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">WebRecrytingSystemForColledge</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
-                        </li>
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-3">
+        <div class="container-fluid px-4">
+            @{
+                var logoPage = UserContext.CurrentRole == UserRole.Employer ? "/Resumes/Search" : "/Vacancies/Search";
+            }
+            <a class="navbar-brand fw-semibold" asp-page="@logoPage">CareerStart</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                @if (!UserContext.IsAuthorized)
+                {
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="btn btn-light" asp-page="/Account/Login">Войти</a></li>
                     </ul>
-                </div>
+                }
+                else
+                {
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2">
+                        <li class="nav-item"><a class="nav-link" asp-page="/Profile/Index">Личный кабинет</a></li>
+                        <li class="nav-item">
+                            @if (UserContext.CurrentRole == UserRole.Employer)
+                            {
+                                <a class="nav-link" asp-page="/Resumes/Search">Поиск резюме</a>
+                            }
+                            else
+                            {
+                                <a class="nav-link" asp-page="/Vacancies/Search">Поиск вакансий</a>
+                            }
+                        </li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Interactions/Notifications">🔔 Уведомления</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Interactions/Chats">💬 Чаты</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Interactions/Favorites">⭐ Избранное</a></li>
+                        @if (UserContext.CurrentRole == UserRole.Admin)
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-page="/Admin/Index">Администрирование</a></li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                        <li class="nav-item"><a class="nav-link" asp-page="/Profile/Settings">Настройки</a></li>
+                        <li class="nav-item"><a class="btn btn-outline-light" asp-page="/Account/Logout">Выход</a></li>
+                    </ul>
+                }
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - WebRecrytingSystemForColledge - <a asp-area="" asp-page="/Privacy">Privacy</a>
         </div>
-    </footer>
+    </nav>
+</header>
+<div class="container">
+    <main role="main" class="pb-4">
+        @RenderBody()
+    </main>
+</div>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+<footer class="border-top footer text-muted">
+    <div class="container py-2">
+        &copy; 2026 - CareerStart для студентов и выпускников
+    </div>
+</footer>
 
-    @await RenderSectionAsync("Scripts", required: false)
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
