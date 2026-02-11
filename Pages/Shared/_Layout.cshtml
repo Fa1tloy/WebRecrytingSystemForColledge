@@ -6,19 +6,20 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Карьера Колледжа</title>
+    <title>@ViewData["Title"] - Твоя Карьера</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/WebRecrytingSystemForColledge.styles.css" asp-append-version="true" />
 </head>
 <body>
 <header>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-3">
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
         <div class="container-fluid px-4">
             @{
                 var logoPage = UserContext.CurrentRole == UserRole.Employer ? "/Resumes/Search" : "/Vacancies/Search";
             }
-            <a class="navbar-brand fw-semibold" asp-page="@logoPage">CareerStart</a>
+            <a class="navbar-brand" asp-page="@logoPage">Твоя Карьера</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -44,9 +45,9 @@
                                 <a class="nav-link" asp-page="/Vacancies/Search">Поиск вакансий</a>
                             }
                         </li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/Interactions/Notifications">🔔 Уведомления</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/Interactions/Chats">💬 Чаты</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/Interactions/Favorites">⭐ Избранное</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Interactions/Notifications">Уведомления</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Interactions/Chats">Чаты</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Interactions/Favorites">Избранное</a></li>
                         @if (UserContext.CurrentRole == UserRole.Admin)
                         {
                             <li class="nav-item"><a class="nav-link" asp-page="/Admin/Index">Администрирование</a></li>
@@ -61,14 +62,12 @@
         </div>
     </nav>
 </header>
-<div class="container">
-    <main role="main" class="pb-4">
-        @RenderBody()
-    </main>
-</div>
+<main role="main" class="container pb-4">
+    @RenderBody()
+</main>
 
-<footer class="border-top footer text-muted">
-    <div class="container py-2">
+<footer class="footer text-muted">
+    <div class="container py-3">
         &copy; 2026 - CareerStart для студентов и выпускников
     </div>
 </footer>

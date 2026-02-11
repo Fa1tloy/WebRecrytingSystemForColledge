@@ -4,26 +4,96 @@
     ViewData["Title"] = "Главная";
 }
 
-<section class="hero p-4 p-md-5 mb-4 rounded-3 bg-light border">
-    <div class="row align-items-center g-4">
-        <div class="col-md-8">
-            <h1 class="display-6 fw-bold">Платформа трудоустройства студентов и выпускников колледжа</h1>
-            <p class="lead mb-4">Публикация вакансий, поиск резюме, отклики, чаты и уведомления в одном месте.</p>
-            <div class="d-flex gap-2 flex-wrap">
-                <a class="btn btn-primary" asp-page="/Account/Login">Войти</a>
-                <a class="btn btn-outline-primary" asp-page="/Account/Register">Регистрация</a>
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content text-center text-white">
+        <h1 class="hero-title">Для студентов и работодателей</h1>
+        <p class="hero-subtitle">Современная платформа для поиска работы и талантов</p>
+        <div class="hero-buttons">
+            <a href="/Account/Register?role=job_seeker" class="btn btn-student me-md-3 mb-2 mb-md-0">
+                <i class="fas fa-user-graduate me-2"></i>Найти работу
+            </a>
+            <a href="/Account/Register?role=employer" class="btn btn-employer">
+                <i class="fas fa-building me-2"></i>Найти сотрудников
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="users-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="user-card student-card card h-100">
+                    <div class="card-header">
+                        <i class="fas fa-user-graduate fa-3x mb-3"></i>
+                        <h3>Для студентов</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-4">Начните карьеру с практики и стажировки. Подберите подходящую вакансию.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle text-info me-2"></i>Быстрая регистрация</li>
+                            <li><i class="fas fa-check-circle text-info me-2"></i>Создание профессионального резюме</li>
+                            <li><i class="fas fa-check-circle text-info me-2"></i>Отклик на вакансии в 1 клик</li>
+                            <li><i class="fas fa-check-circle text-info me-2"></i>Только проверенные компании</li>
+                        </ul>
+                        <div class="text-center mt-4">
+                            <a href="/Account/Register?role=job_seeker" class="btn btn-student">Начать поиск</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="user-card employer-card card h-100">
+                    <div class="card-header">
+                        <i class="fas fa-building fa-3x mb-3"></i>
+                        <h3>Для работодателей</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-4">Найдите талантливых студентов и молодых специалистов.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle text-primary me-2"></i>База кандидатов</li>
+                            <li><i class="fas fa-check-circle text-primary me-2"></i>Публикация вакансий за 2 минуты</li>
+                            <li><i class="fas fa-check-circle text-primary me-2"></i>Фильтрация по навыкам и опыту</li>
+                            <li><i class="fas fa-check-circle text-primary me-2"></i>Прямая связь с кандидатами</li>
+                        </ul>
+                        <div class="text-center mt-4">
+                            <a href="/Account/Register?role=employer" class="btn btn-primary">Разместить вакансию</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <h5>Что уже доступно</h5>
-                    <ul class="mb-0">
-                        <li>Поиск вакансий и резюме с фильтрами</li>
-                        <li>Личный кабинет по ролям</li>
-                        <li>Избранное, чаты, уведомления</li>
-                        <li>Администрирование и модерация</li>
-                    </ul>
+    </div>
+</section>
+
+<section class="how-section bg-light rounded-4 mb-4">
+    <div class="container">
+        <div class="mb-5">
+            <h2 class="section-title">Как это работает</h2>
+            <p class="section-subtitle">3 простых шага к успеху</p>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="step-card card h-100">
+                    <div class="step-number">1</div>
+                    <h4>Создайте профиль</h4>
+                    <p>Регистрация и заполнение информации</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card card h-100">
+                    <div class="step-number">2</div>
+                    <h4>Найдите подходящие вакансии</h4>
+                    <p>Используйте фильтры и ключевые слова</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card card h-100">
+                    <div class="step-number">3</div>
+                    <h4>Откликнитесь</h4>
+                    <p>Отправьте резюме и ждите ответа</p>
                 </div>
             </div>
         </div>
