@@ -2,18 +2,18 @@
 CREATE DATABASE IF NOT EXISTS college_career_portal CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE college_career_portal;
 
-CREATE TABLE roles (
+CREATE TABLE IF NOT EXISTS roles (
     id INT AUTO_INCREMENT PRIMARY KEY,
     code VARCHAR(20) NOT NULL UNIQUE,
     name VARCHAR(100) NOT NULL
 );
 
-INSERT INTO roles(code, name) VALUES
+INSERT IGNORE INTO roles(code, name) VALUES
 ('student', 'Студент'),
 ('employer', 'Работодатель'),
 ('admin', 'Администратор');
 
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     role_id INT NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
@@ -25,7 +25,7 @@ CREATE TABLE users (
     FOREIGN KEY (role_id) REFERENCES roles(id)
 );
 
-CREATE TABLE companies (
+CREATE TABLE IF NOT EXISTS companies (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     owner_user_id BIGINT NOT NULL,
     name VARCHAR(180) NOT NULL,
@@ -36,12 +36,12 @@ CREATE TABLE companies (
     FOREIGN KEY (owner_user_id) REFERENCES users(id)
 );
 
-CREATE TABLE specialties (
+CREATE TABLE IF NOT EXISTS specialties (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(180) NOT NULL UNIQUE
 );
 
-CREATE TABLE resumes (
+CREATE TABLE IF NOT EXISTS resumes (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     user_id BIGINT NOT NULL UNIQUE,
     gender VARCHAR(20),
@@ -68,7 +68,7 @@ CREATE TABLE resumes (
     FOREIGN KEY (specialty_id) REFERENCES specialties(id)
 );
 
-CREATE TABLE vacancies (
+CREATE TABLE IF NOT EXISTS vacancies (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     company_id BIGINT NOT NULL,
     title VARCHAR(180) NOT NULL,
@@ -91,7 +91,7 @@ CREATE TABLE vacancies (
     FOREIGN KEY (specialty_id) REFERENCES specialties(id)
 );
 
-CREATE TABLE applications (
+CREATE TABLE IF NOT EXISTS applications (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     vacancy_id BIGINT NOT NULL,
     resume_id BIGINT NOT NULL,
@@ -103,7 +103,7 @@ CREATE TABLE applications (
     FOREIGN KEY (resume_id) REFERENCES resumes(id)
 );
 
-CREATE TABLE favorites (
+CREATE TABLE IF NOT EXISTS favorites (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     user_id BIGINT NOT NULL,
     vacancy_id BIGINT NULL,
@@ -114,7 +114,7 @@ CREATE TABLE favorites (
     FOREIGN KEY (resume_id) REFERENCES resumes(id)
 );
 
-CREATE TABLE chats (
+CREATE TABLE IF NOT EXISTS chats (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     student_user_id BIGINT NOT NULL,
     employer_user_id BIGINT NOT NULL,
@@ -124,7 +124,7 @@ CREATE TABLE chats (
     FOREIGN KEY (employer_user_id) REFERENCES users(id)
 );
 
-CREATE TABLE messages (
+CREATE TABLE IF NOT EXISTS messages (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     chat_id BIGINT NOT NULL,
     sender_user_id BIGINT NOT NULL,
@@ -135,7 +135,7 @@ CREATE TABLE messages (
     FOREIGN KEY (sender_user_id) REFERENCES users(id)
 );
 
-CREATE TABLE notifications (
+CREATE TABLE IF NOT EXISTS notifications (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     user_id BIGINT NOT NULL,
     event_type VARCHAR(50) NOT NULL,
