@@ -8,18 +8,20 @@
         <div class="card shadow-sm">
             <div class="card-body">
                 <h3 class="mb-3">Вход в систему</h3>
+                @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+                }
                 <form method="post">
                     <div class="mb-3">
-                        <label class="form-label">Email</label>
-                        <input class="form-control" type="email" value="demo@college.ru" required />
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" class="form-control" type="email" required />
+                        <span asp-validation-for="Email" class="text-danger"></span>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Пароль</label>
-                        <input class="form-control" type="password" value="123456" required />
-                    </div>
-                    <div class="mb-3">
-                        <label asp-for="Role" class="form-label"></label>
-                        <select asp-for="Role" asp-items="Model.Roles" class="form-select"></select>
+                        <label asp-for="Password" class="form-label">Пароль</label>
+                        <input asp-for="Password" class="form-control" type="password" required />
+                        <span asp-validation-for="Password" class="text-danger"></span>
                     </div>
                     <button class="btn btn-primary w-100" type="submit">Войти</button>
                 </form>
@@ -28,3 +30,7 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

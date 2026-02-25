@@ -7,9 +7,9 @@ INSERT IGNORE INTO specialties(name) VALUES
 
 INSERT IGNORE INTO users(role_id, email, password_hash, full_name, phone, city)
 VALUES
-((SELECT id FROM roles WHERE code='student'), 'ivanov@student.local', 'demo_hash', 'Иванов Иван', '+7 900 555-11-22', 'Томск'),
-((SELECT id FROM roles WHERE code='student'), 'petrova@student.local', 'demo_hash', 'Петрова Анна', '+7 923 200-00-11', 'Новосибирск'),
-((SELECT id FROM roles WHERE code='employer'), 'hr@technovector.local', 'demo_hash', 'HR ТехноВектор', '+7 900 123-11-22', 'Томск');
+((SELECT id FROM roles WHERE code='student'), 'ivanov@student.local', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Иванов Иван', '+7 900 555-11-22', 'Томск'),
+((SELECT id FROM roles WHERE code='student'), 'petrova@student.local', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Петрова Анна', '+7 923 200-00-11', 'Новосибирск'),
+((SELECT id FROM roles WHERE code='employer'), 'hr@technovector.local', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'HR ТехноВектор', '+7 900 123-11-22', 'Томск');
 
 INSERT INTO companies(owner_user_id, name, logo_url, website, description, is_verified)
 SELECT u.id, 'АО ТехноВектор', 'https://placehold.co/80x80', 'https://technovector.example', 'ИТ-компания.', 1
